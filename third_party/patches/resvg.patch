@@ -1,0 +1,13 @@
+diff --git a/crates/usvg/src/text/fontdb.rs b/crates/usvg/src/text/fontdb.rs
+index 619e2be..a50aedf 100644
+--- a/crates/usvg/src/text/fontdb.rs
++++ b/crates/usvg/src/text/fontdb.rs
+@@ -89,7 +89,7 @@ impl FontResolver for FontdbResolver {
+         }
+ 
+         // Use the default font as fallback.
+-        name_list.push(fontdb::Family::Serif);
++        name_list.push(fontdb::Family::SansSerif);
+ 
+         let query = fontdb::Query {
+             families: &name_list,

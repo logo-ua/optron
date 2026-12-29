@@ -1,0 +1,4 @@
+# what building leaves behind; the engines come from an installed OPTRON, see README.md
+/out*/
+/third_party/ready/
+/OPTRON-Setup.*

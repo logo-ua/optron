@@ -1,0 +1,8 @@
+LIBRARY "optron-vector.dll"
+EXPORTS
+    ok_svg_open
+    ok_svg_size
+    ok_svg_render
+    ok_svg_close
+    ok_cdr_open
+    ok_cdr_free

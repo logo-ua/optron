@@ -1,0 +1,12 @@
+diff --git a/libshaderc_util/src/spirv_tools_wrapper.cc b/libshaderc_util/src/spirv_tools_wrapper.cc
+index 49426d0..d1cd4a0 100644
+--- a/libshaderc_util/src/spirv_tools_wrapper.cc
++++ b/libshaderc_util/src/spirv_tools_wrapper.cc
+@@ -114,6 +114,7 @@ bool SpirvToolsOptimize(Compiler::TargetEnv env,
+                         spvtools::OptimizerOptions& optimizer_options,
+                         std::vector<uint32_t>* binary, std::string* errors) {
+   errors->clear();
++  return true;  // Optron: Direct3D's own compiler optimises the final HLSL, so the SPIR-V optimiser is left out
+   if (enabled_passes.empty()) return true;
+   if (std::all_of(
+           enabled_passes.cbegin(), enabled_passes.cend(),

@@ -1,0 +1,20 @@
+--- a/base/gp_mswin.c	2026-12-26 16:03:17.339580411 +0000
++++ b/base/gp_mswin.c	2026-12-26 16:15:13.634223555 +0000
+@@ -721,7 +721,7 @@
+     return f;
+ }
+ 
+-int gp_stat_impl(const gs_memory_t *mem, const char *path, struct _stat64 *buf)
++int gp_stat_impl(const gs_memory_t *mem, const char *path, struct stat *buf)
+ {
+     int len = gp_utf8_to_uint16(NULL, path);
+     wchar_t *uni;
+@@ -733,7 +733,7 @@
+     if (uni == NULL)
+         return -1;
+     gp_utf8_to_uint16(uni, path);
+-    ret = _wstat64(uni, buf);
++    ret = wstat(uni, buf);
+     free(uni);
+     return ret;
+ }

@@ -1,0 +1,22 @@
+diff --git a/psi/psromfs.mak b/psi/psromfs.mak
+index fb4eaf6..cf07db4 100644
+--- a/psi/psromfs.mak
++++ b/psi/psromfs.mak
+@@ -23,7 +23,7 @@
+ #	The init files are in the %rom%Resource/Init/ directory
+ #       Any EXTRA_INIT_FILES go into %rom%lib/
+ 
+-PDF_RESOURCE_LIST=CMap$(D)*
++PDF_RESOURCE_LIST=CMap$(D)Identity*
+ 
+ MISC_INIT_FILES=FCOfontmap-PCLPS2 -C cidfmap \
+  FAPIcidfmap FAPIfontmap Fontmap Fontmap.GS xlatmap \
+@@ -31,7 +31,7 @@ MISC_INIT_FILES=FCOfontmap-PCLPS2 -C cidfmap \
+  -B gs_cet.ps
+ 
+ # In the below list, the Font contents are _not_ compressed since it doesn't help.
+-PS_RESOURCE_LIST=SubstCID$(D)* CIDFSubst$(D)* CIDFont$(D)* -C $(PDF_RESOURCE_LIST) ColorSpace$(D)* Decoding$(D)* Encoding$(D)* -c -C IdiomSet$(D)* ProcSet$(D)* -P $(PSRESDIR)$(D)Init$(D) -d Resource/Init/ -B $(MISC_INIT_FILES)
++PS_RESOURCE_LIST=SubstCID$(D)* CIDFont$(D)* -C $(PDF_RESOURCE_LIST) ColorSpace$(D)* Decoding$(D)* Encoding$(D)* -c -C IdiomSet$(D)* ProcSet$(D)* -P $(PSRESDIR)$(D)Init$(D) -d Resource/Init/ -B $(MISC_INIT_FILES)
+ 
+ PS_FONT_RESOURCE_LIST=-B -b Font$(D)*
+ 

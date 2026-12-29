@@ -1,0 +1,7 @@
+. /home/claude/bld/env.sh
+rm -rf $B/mpv
+meson setup $B/mpv $SRC/mpv --cross-file $B/cross.ini --prefix $P --libdir lib --buildtype release -Doptimization=2 -Db_ndebug=true --default-library static --wrap-mode nofallback \
+ -Dc_link_args="-L$P/lib" -Dcpp_link_args="-L$P/lib" -Dc_args="-I$P/include -ffunction-sections -fdata-sections -D_WIN32_WINNT=0x0A00 -DNTDDI_VERSION=0x0A000006 -Wno-error" -Dcpp_args="-I$P/include -ffunction-sections -fdata-sections -D_WIN32_WINNT=0x0A00 -DNTDDI_VERSION=0x0A000006" \
+ -Dlibmpv=true -Dcplayer=false -Dgpl=false -Dbuild-date=false -Dtests=false \
+ -Diconv=enabled -Duchardet=enabled -Dzlib=enabled -Dlua=disabled -Djavascript=disabled -Dlcms2=disabled -Djpeg=disabled -Dlibarchive=disabled -Dlibbluray=disabled -Dlibcurl=disabled -Dsubrandr=disabled -Dzimg=disabled -Drubberband=disabled -Dvapoursynth=disabled -Dcplugins=disabled -Dcdda=disabled -Ddvbin=disabled -Ddvdnav=disabled -Dlibavdevice=disabled \
+ -Dgl=disabled -Dplain-gl=disabled -Degl-angle=disabled -Degl-angle-lib=disabled -Degl-angle-win32=disabled -Dgl-win32=disabled -Dgl-dxinterop=disabled -Dgl-dxinterop-d3d9=disabled -Dd3d11=enabled -Dd3d-hwaccel=enabled -Dd3d9-hwaccel=disabled -Ddirect3d=disabled -Dshaderc=enabled -Dspirv-cross=enabled -Dvulkan=disabled -Dwasapi=enabled -Damf=disabled -Dcuda-hwaccel=disabled -Dcuda-interop=disabled -Dvaapi=disabled -Dcaca=disabled -Dsixel=disabled -Djack=disabled -Dopenal=disabled -Dwin32-smtc=auto -Dmanpage-build=disabled -Dhtml-build=disabled
